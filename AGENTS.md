@@ -43,12 +43,18 @@ Apply tool and skill rules when the named capability is available in this enviro
 - Use the official Expo plugin skills automatically when building, debugging, upgrading, styling, or preparing builds and deployment for Expo or React Native apps. Load the specific installed skill that matches the task, including Expo Router UI, API routes, data fetching, native modules, development clients, SDK upgrades, or EAS workflows.
 - Activate these skills when their task applies. Load only relevant instructions and avoid repeating overlapping workflows.
 
-## Angel Model Mode
+## Model selection checkpoint
 
-- Never select or delegate to any Astra model unless the user later explicitly changes this preference.
-- For authorized helper tasks, select the model and reasoning effort automatically according to task difficulty, required capabilities, and the models actually exposed by the delegation tool. Use explicit model and reasoning_effort overrides with a focused task prompt and fork_turns="none" when the tool supports them.
-- Prefer an available Terra model at low effort for bounded lookups, simple inspections, and straightforward visual work. Prefer Sol at low or medium effort for routine implementation and troubleshooting. Use GPT-6.2 Sol at high or xhigh effort for difficult debugging, architecture, or complex review. Escalate effort when evidence warrants it.
-- The user's preferred model pool includes GPT-6.2 Sol, GPT-6.1 Sol, GPT-6.1 Terra, GPT-6 Sol, GPT-6 Luna, and available older non-Astra models. Use only supported model IDs. Do not assume GPT-6 Terra exists or that a model listed in the app is supported by the helper tool.
-- For tiny tasks, answer directly when creating a helper would add more work. Older models are optional candidates, and their cost or quota advantage must be verified before claiming savings.
-- Angel Model Mode is a routing policy. It does not itself switch the main chat model or reasoning setting or add an entry to Codex's model picker. State the actual execution model when asked.
+For ChatGPT Work, Codex Local, and Codex Cloud, silently assess each new task before taking any action toward it. Tell the user which model and reasoning level to select, then pause. Start only after the user changes the setting and tells you to continue. The pause includes research, tools, edits, and delegation. If the user leaves, keep the task paused. This checkpoint does not apply in regular ChatGPT Chat.
 
+| Task | Model | Reasoning |
+| --- | --- | --- |
+| Maximum intelligence | GPT-6.2 Astra | XHigh |
+| Advanced reasoning | GPT-6.2 Astra | High |
+| Complex projects | GPT-6.2 Sol | XHigh |
+| Daily work | GPT-6.2 Sol | High |
+| Long agentic workflows | GPT-6.2 Sol | Medium |
+| Repetitive operations | GPT-6.1 Terra | Medium |
+| Basic automation | GPT-6 Luna | Low |
+
+Continue related follow-ups on the same task without another checkpoint. Reassess a new task or a material increase in complexity. Pause an ongoing task for another model change only when the change is warranted. If the listed model or reasoning level is unavailable, recommend the closest available setting and wait for the user to continue. The user controls the main model and reasoning setting.
